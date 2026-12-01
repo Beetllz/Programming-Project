@@ -43,15 +43,19 @@ class aButton(Button):
     def ispressed(self):
         self.image = self.altimage
 
+    def unpressed(self):
+        self.image = self.temp
+
     #checking to see if the button has been clicked, changing how the image
     #looks and returning a True if it has been
     def draw(self, surface):
         action = False
         pos = pygame.mouse.get_pos()
-        if pygame.mouse.get_pressed()[0] == 1 and self.clicked == False:
-            self.clicked = True
-            action = True
-            aButton.ispressed()
+        if self.rect.collidepoint(pos):
+            if pygame.mouse.get_pressed()[0] == 1 and self.clicked == False:
+                self.clicked = True
+                action = True
+        surface.blit(self.image, (self.rect.x, self.rect.y))
         
         if pygame.mouse.get_pressed()[0] == 0:
             self.clicked = False

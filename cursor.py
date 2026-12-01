@@ -15,5 +15,5 @@ class Cursor():
 
     #updating the cursor so that it follows the player's mouse
     def update (self):
-        self.x = pygame.mouse.get_pos()[0] -16 #-__ to make sure that the images
-        self.y = pygame.mouse.get_pos()[1] -16 #tracks the player's mouse well
+        self.x = pygame.mouse.get_pos()[0]
+        self.y = pygame.mouse.get_pos()[1]
