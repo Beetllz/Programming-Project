@@ -4,12 +4,14 @@ from button import *
 from cursor import *
 
 os.environ["SDL_VIDEO_CENTERED"] = "1"
-pygame.init()
+pygame.init() #initialising pygame
+pygame.mixer.init() #initialising the mixer module for audio
 
 #create game window
 pygame.display.set_caption("Hospital Point and Click Game")
 screen = pygame.display.set_mode((1440,810))
 
+#setting up global variables
 timer = pygame.time.Clock()
 fps = 30
 playerx = 300
@@ -17,7 +19,6 @@ playery = 300
 playerspeed = 4
 xdirection = 0
 ydirection = 0
-
 up = pygame.K_w
 down = pygame.K_s
 left = pygame.K_a
@@ -51,6 +52,10 @@ pquitmain = pygame.transform.scale(pquitmain, (450, 75))
 #settings menu buttons
 audio = pygame.image.load("images/audio.png")
 audio = pygame.transform.scale(audio, (1150, 150))
+audioselect = pygame.image.load("images/audioselect.png")
+audioselect = pygame.transform.scale(audioselect, (93, 80))
+paudioselect = pygame.image.load("images/audioselectpressed.png")
+paudioselect = pygame.transform.scale(paudioselect, (93, 80))
 cursorsize = pygame.image.load("images/cursorsize.png")
 cursorsize = pygame.transform.scale(cursorsize, (1150, 125))
 small = pygame.image.load("images/small.png")
@@ -108,7 +113,7 @@ smallcursor = pygame.transform.scale(cursor, (48, 48))
 mediumcursor = pygame.transform.scale(cursor, (72, 72))
 largecursor = pygame.transform.scale(cursor, (96, 96))
 
-#creating cursor objects
+#creating cursor object
 c = Cursor(mediumcursor)
 pygame.mouse.set_visible(0) #to hide the original cursor
 
@@ -125,18 +130,37 @@ slarge = aButton(1056, 426, large, plarge)
 swasd = aButton(614, 576, wasd, pwasd)
 sarrowkeys = aButton(963, 576, arrowkeys, parrowkeys)
 sback = Button(1175, 120, sback, psback)
+audio0 = aButton(336, 240, audioselect, paudioselect)
+audio1 = aButton(421, 240, audioselect, paudioselect)
+audio2 = aButton(506, 240, audioselect, paudioselect)
+audio3 = aButton(591, 240, audioselect, paudioselect)
+audio4 = aButton(676, 240, audioselect, paudioselect)
+audio5 = aButton(761, 240, audioselect, paudioselect)
+audio6 = aButton(846, 240, audioselect, paudioselect)
+audio7 = aButton(931, 240, audioselect, paudioselect)
+audio8 = aButton(1016, 240, audioselect, paudioselect)
+audio9 = aButton(1101, 240, audioselect, paudioselect)
+audio10 = aButton(1186, 240, audioselect, paudioselect)
+audios = [audio0, audio1, audio2, audio3, audio4, audio5, audio6, audio7, audio8, audio9, audio10]
 #pause menu buttons
-paresume = Button(570, 300, resume, presume)
-pasave = Button(570, 375, savedata, psavedata)
-pasettings = Button(570, 450, settingspause, psettingspause)
-paquit = Button(570, 525, quitpause, pquitpause)
+paresume = Button(546, 300, resume, presume)
+pasave = Button(546, 375, savedata, psavedata)
+pasettings = Button(546, 450, settingspause, psettingspause)
+paquit = Button(546, 525, quitpause, pquitpause)
 #inventory menu buttons
 iback = Button(1120, 150, iback, iback)
+
+def changeaudio(level):
+    for i in range(level+1): #to change all buttons before and including the selected one to be presse
+        #pygame.mixer.music.set_volume(i/10) #sets the music to the selected volume level
+        audios[i].ispressed()
+    for i in range(level+1, 11): #to change all buttons after the selected one to be unpressed
+        audios[i].unpressed()
 
 def changecursor(size):
     if size == "small":
         c.image = smallcursor
-        ssmall.ispressed()
+        ssmall.ispressed() #makes sure that only the selected button appears pressed and others are unpressed
         smedium.unpressed()
         slarge.unpressed()
     elif size == "medium":
@@ -170,8 +194,10 @@ def changecontrols(control):
         swasd.unpressed()
         sarrowkeys.ispressed()
 
+#drawing the player character to the screen
 def draw_player():
     pygame.draw.rect(screen, "yellow", (playerx, playery, 100, 100), 0)
+    #will be replaced with sprites when i have completed them
 
 def inventory():
     pygame.display.set_caption("Inventory")
@@ -182,7 +208,7 @@ def inventory():
         screen.blit(bg, (0,0))
         screen.blit(iinventory, (240, 150))
 
-        if iback.draw(screen):
+        if iback.draw(screen): #back button
             running = False
 
         c.draw()
@@ -202,14 +228,14 @@ def pause(): #in game pause menu
 
         screen.blit(pausebg, (0,0))
 
-        if paresume.draw(screen):
+        if paresume.draw(screen): #resume button
             running = False
-        if pasave.draw(screen):
+        if pasave.draw(screen): #save data button
             print("save data menu opened")
-        if pasettings.draw(screen):
+        if pasettings.draw(screen): #settings button
             settings()
             running = False
-        if paquit.draw(screen):
+        if paquit.draw(screen): #quit button
             pygame.quit()
         
         c.draw()
@@ -219,7 +245,7 @@ def pause(): #in game pause menu
             if event.type == pygame.QUIT:
                 pygame.quit()
         
-        pygame.display.flip()
+        pygame.display.update()
 
 def play(): #game environment
     pygame.display.set_caption("Game Environment")
@@ -272,6 +298,8 @@ def play(): #game environment
 def settings():
     pygame.display.set_caption("Settings Menu")
 
+    smedium.ispressed() #ensures that medium is automatically selected as it is default
+    swasd.ispressed() #ensures that wasd is automatically selected as it is default
     running = True
     while running:
         
@@ -279,17 +307,40 @@ def settings():
         screen.blit(audio, (146, 225))
         screen.blit(cursorsize, (146, 400))
         screen.blit(controlscheme, (146, 550))
-        if ssmall.draw(screen):
+        audio0.ispressed() #ensures that 0 is automatically selected as it is default
+        if audio0.draw(screen): #all of the audio buttons
+            changeaudio(0)
+        if audio1.draw(screen):
+            changeaudio(1)
+        if audio2.draw(screen):
+            changeaudio(2)
+        if audio3.draw(screen):
+            changeaudio(3)
+        if audio4.draw(screen):
+            changeaudio(4)
+        if audio5.draw(screen):
+            changeaudio(5)
+        if audio6.draw(screen):
+            changeaudio(6)
+        if audio7.draw(screen):
+            changeaudio(7)
+        if audio8.draw(screen):
+            changeaudio(8)
+        if audio9.draw(screen):
+            changeaudio(9)
+        if audio10.draw(screen):
+            changeaudio(10)
+        if ssmall.draw(screen): #the three cursor buttons
             changecursor("small")
         if smedium.draw(screen):
             changecursor("medium")
         if slarge.draw(screen):
             changecursor("large")
-        if swasd.draw(screen):
+        if swasd.draw(screen): #the two control scheme buttons
             changecontrols("wasd")
         if sarrowkeys.draw(screen):
             changecontrols("arrowkeys")
-        if sback.draw(screen):
+        if sback.draw(screen): #back button
             running = False
 
         c.draw()
@@ -306,13 +357,13 @@ def main_menu(): #main menu function
     while running:
 
         game_display = screen.blit(bg, (0, 0))
-        if mnew.draw(screen):
+        if mnew.draw(screen): #new game button
             play()
-        if mload.draw(screen):
+        if mload.draw(screen): #load data button
             print("Load Game button pressed")
-        if msettings.draw(screen):
+        if msettings.draw(screen): #settings button
             settings()
-        if mquit.draw(screen):
+        if mquit.draw(screen): #quit button
             running = False
 
         c.draw()
