@@ -151,8 +151,8 @@ paquit = Button(546, 525, quitpause, pquitpause)
 iback = Button(1120, 150, iback, iback)
 
 def changeaudio(level):
-    for i in range(level+1): #to change all buttons before and including the selected one to be presse
-        #pygame.mixer.music.set_volume(i/10) #sets the music to the selected volume level
+    for i in range(level+1): #to change all buttons before and including the selected one to be pressed
+        pygame.mixer.music.set_volume(i/10) #sets the music to the selected volume level
         audios[i].ispressed()
     for i in range(level+1, 11): #to change all buttons after the selected one to be unpressed
         audios[i].unpressed()
@@ -298,6 +298,7 @@ def play(): #game environment
 def settings():
     pygame.display.set_caption("Settings Menu")
 
+    audio0.ispressed() #ensures that 0 is automatically selected as it is default
     smedium.ispressed() #ensures that medium is automatically selected as it is default
     swasd.ispressed() #ensures that wasd is automatically selected as it is default
     running = True
@@ -307,7 +308,6 @@ def settings():
         screen.blit(audio, (146, 225))
         screen.blit(cursorsize, (146, 400))
         screen.blit(controlscheme, (146, 550))
-        audio0.ispressed() #ensures that 0 is automatically selected as it is default
         if audio0.draw(screen): #all of the audio buttons
             changeaudio(0)
         if audio1.draw(screen):
