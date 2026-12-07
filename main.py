@@ -32,6 +32,10 @@ settingsbg = pygame.image.load("images/settingsbg.png")
 settingsbg = pygame.transform.scale(settingsbg, (1440,810))
 pausebg = pygame.image.load("images/pausebg.png")
 pausebg = pygame.transform.scale(pausebg, (1440,810))
+placeholder = pygame.image.load("images/placeholder.png")
+placeholder = pygame.transform.scale(placeholder, (1215,810))
+rect = placeholder.get_rect()
+rect.center = (720, 405)
 #main menu buttons
 newmain = pygame.image.load("images/newgamemain.png")
 newmain = pygame.transform.scale(newmain, (450, 75))
@@ -196,7 +200,7 @@ def changecontrols(control):
 
 #drawing the player character to the screen
 def draw_player():
-    pygame.draw.rect(screen, "yellow", (playerx, playery, 100, 100), 0)
+    pygame.draw.rect(screen, "red", (playerx, playery, 100, 100), 0)
     #will be replaced with sprites when i have completed them
 
 def inventory():
@@ -249,6 +253,7 @@ def pause(): #in game pause menu
 
 def play(): #game environment
     pygame.display.set_caption("Game Environment")
+    
 
     running = True
     while running:
@@ -259,7 +264,9 @@ def play(): #game environment
         global playery
         global xdirection
         global ydirection
-        screen.fill("white") #when i have finished drawing the background i will blit it here instead
+        #screen.fill("white") #when i have finished drawing the background i will blit it here instead
+        screen.fill("black")
+        screen.blit(placeholder, rect)
 
         player = draw_player()
         c.draw()
@@ -295,12 +302,16 @@ def play(): #game environment
 
         pygame.display.update()
 
+selectedsize = smedium #default selected button for cursor size
+selectedscheme = swasd #default selected button for control scheme
+
 def settings():
     pygame.display.set_caption("Settings Menu")
-
+    global selectedsize
+    global selectedscheme
     audio0.ispressed() #ensures that 0 is automatically selected as it is default
-    smedium.ispressed() #ensures that medium is automatically selected as it is default
-    swasd.ispressed() #ensures that wasd is automatically selected as it is default
+    selectedsize.ispressed() #ensures that the previously selected button is pressed when the settings menu is opened
+    selectedscheme.ispressed() #ensures that the previously selected button is pressed when the settings menu is opened
     running = True
     while running:
         
@@ -332,14 +343,19 @@ def settings():
             changeaudio(10)
         if ssmall.draw(screen): #the three cursor buttons
             changecursor("small")
+            selectedsize = ssmall
         if smedium.draw(screen):
             changecursor("medium")
+            selectedsize = smedium
         if slarge.draw(screen):
             changecursor("large")
+            selectedsize = slarge
         if swasd.draw(screen): #the two control scheme buttons
             changecontrols("wasd")
+            selectedscheme = swasd
         if sarrowkeys.draw(screen):
             changecontrols("arrowkeys")
+            selectedscheme = sarrowkeys
         if sback.draw(screen): #back button
             running = False
 
