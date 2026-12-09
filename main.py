@@ -23,6 +23,7 @@ up = pygame.K_w
 down = pygame.K_s
 left = pygame.K_a
 right = pygame.K_d
+animationtimer = 0 #variable to control the speed of the animation for walk cycle
 
 #importing images
 #backgrounds
@@ -116,6 +117,14 @@ cursor = pygame.image.load("images/cursor.png")
 smallcursor = pygame.transform.scale(cursor, (48, 48))
 mediumcursor = pygame.transform.scale(cursor, (72, 72))
 largecursor = pygame.transform.scale(cursor, (96, 96))
+#player sprites
+idleforward = pygame.image.load("images/placeholderplayer.png")
+idleforward = pygame.transform.scale(idleforward, (100, 400))
+idleside = pygame.image.load("images/placeholderidleside.png")
+idleside = pygame.transform.scale(idleside, (100, 400))
+walk1 = pygame.image.load("images/walk1placeholder.png")
+walk1 = pygame.transform.scale(walk1, (100, 400))
+
 
 #creating cursor object
 c = Cursor(mediumcursor)
@@ -198,14 +207,30 @@ def changecontrols(control):
         swasd.unpressed()
         sarrowkeys.ispressed()
 
-#drawing the player character to the screen
-def draw_player():
-    pygame.draw.rect(screen, "red", (playerx, playery, 100, 100), 0)
-    #will be replaced with sprites when i have completed them
+def draw_sprite():
+    global animationtimer
+    pygame.draw.rect(screen, "white", (playerx, playery, 100, 400), 0)
+    if xdirection != 0: #player is moving
+        animationtimer += 1
+        if animationtimer < 12:
+            image = walk1
+        elif animationtimer < 24:
+            image = idleside
+        elif animationtimer < 36:
+            image = walk1
+        else:
+            image = idleside
+        if xdirection == 1: #player is moving right
+            image = pygame.transform.flip(image, True, False)
+    else: #player is not moving 
+        image = idleforward
+    
+    if animationtimer >= 48:
+        animationtimer = 0
+    screen.blit(image, (playerx, playery))
 
 def inventory():
     pygame.display.set_caption("Inventory")
-
     running = True
     while running:
 
@@ -268,7 +293,7 @@ def play(): #game environment
         screen.fill("black")
         screen.blit(placeholder, rect)
 
-        player = draw_player()
+        player = draw_sprite()
         c.draw()
         c.update()
 
