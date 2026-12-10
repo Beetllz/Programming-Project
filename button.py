@@ -64,4 +64,3 @@ class aButton(Button):
     
 #creating a third button class for the cells in my inventory menu,
 #as they need to have different attributes and methods.
-#class Invbutton(Button):

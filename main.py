@@ -14,8 +14,8 @@ screen = pygame.display.set_mode((1440,810))
 #setting up global variables
 timer = pygame.time.Clock()
 fps = 30
-playerx = 300
-playery = 300
+playerx = 350
+playery = 265
 playerspeed = 4
 xdirection = 0
 ydirection = 0
@@ -27,104 +27,61 @@ animationtimer = 0 #variable to control the speed of the animation for walk cycl
 
 #importing images
 #backgrounds
-bg = pygame.image.load("images/bg.png")
-bg = pygame.transform.scale(bg, (1440,810))
-settingsbg = pygame.image.load("images/settingsbg.png")
-settingsbg = pygame.transform.scale(settingsbg, (1440,810))
-pausebg = pygame.image.load("images/pausebg.png")
-pausebg = pygame.transform.scale(pausebg, (1440,810))
-placeholder = pygame.image.load("images/placeholder.png")
-placeholder = pygame.transform.scale(placeholder, (1215,810))
-rect = placeholder.get_rect()
+bg = pygame.transform.scale(pygame.image.load("images/bg.png"), (1440,810))
+settingsbg = pygame.transform.scale(pygame.image.load("images/settingsbg.png"), (1440,810))
+pausebg = pygame.transform.scale(pygame.image.load("images/pausebg.png"), (1440,810))
+room1bg = pygame.transform.scale(pygame.image.load("images/placeholder.png"), (1215,810))
+rect = room1bg.get_rect()
 rect.center = (720, 405)
 #main menu buttons
-newmain = pygame.image.load("images/newgamemain.png")
-newmain = pygame.transform.scale(newmain, (450, 75))
-pnewmain = pygame.image.load("images/newpressedmain.png")
-pnewmain = pygame.transform.scale(pnewmain, (450, 75))
-loadmain = pygame.image.load("images/loaddatamain.png")
-loadmain = pygame.transform.scale(loadmain, (450, 75))
-ploadmain = pygame.image.load("images/loadpressedmain.png")
-ploadmain = pygame.transform.scale(ploadmain, (450, 75))
-settingsmain = pygame.image.load("images/settingsmain.png")
-settingsmain = pygame.transform.scale(settingsmain, (450, 75))
-psettingsmain = pygame.image.load("images/settingspressedmain.png")
-psettingsmain = pygame.transform.scale(psettingsmain, (450, 75))
-quitmain = pygame.image.load("images/quitgamemain.png")
-quitmain = pygame.transform.scale(quitmain, (450, 75))
-pquitmain = pygame.image.load("images/quitpressedmain.png")
-pquitmain = pygame.transform.scale(pquitmain, (450, 75))
+newmain = pygame.transform.scale(pygame.image.load("images/newgamemain.png"), (450, 75))
+pnewmain = pygame.transform.scale(pygame.image.load("images/newpressedmain.png"), (450, 75))
+loadmain = pygame.transform.scale(pygame.image.load("images/loaddatamain.png"), (450, 75))
+ploadmain = pygame.transform.scale(pygame.image.load("images/loadpressedmain.png"), (450, 75))
+settingsmain = pygame.transform.scale(pygame.image.load("images/settingsmain.png"), (450, 75))
+psettingsmain = pygame.transform.scale(pygame.image.load("images/settingspressedmain.png"), (450, 75))
+quitmain = pygame.transform.scale(pygame.image.load("images/quitgamemain.png"), (450, 75))
+pquitmain = pygame.transform.scale(pygame.image.load("images/quitpressedmain.png"), (450, 75))
 #settings menu buttons
-audio = pygame.image.load("images/audio.png")
-audio = pygame.transform.scale(audio, (1150, 150))
-audioselect = pygame.image.load("images/audioselect.png")
-audioselect = pygame.transform.scale(audioselect, (93, 80))
-paudioselect = pygame.image.load("images/audioselectpressed.png")
-paudioselect = pygame.transform.scale(paudioselect, (93, 80))
-cursorsize = pygame.image.load("images/cursorsize.png")
-cursorsize = pygame.transform.scale(cursorsize, (1150, 125))
-small = pygame.image.load("images/small.png")
-small = pygame.transform.scale(small, (210, 74))
-psmall = pygame.image.load("images/smallpressed.png")
-psmall = pygame.transform.scale(psmall, (210, 74))
-medium = pygame.image.load("images/medium.png")
-medium = pygame.transform.scale(medium, (210, 74))
-pmedium = pygame.image.load("images/mediumpressed.png")
-pmedium = pygame.transform.scale(pmedium, (210, 74))
-large = pygame.image.load("images/large.png")
-large = pygame.transform.scale(large, (210, 74))
-plarge = pygame.image.load("images/largepressed.png")
-plarge = pygame.transform.scale(plarge, (210, 74))
-controlscheme = pygame.image.load("images/controlscheme.png")
-controlscheme = pygame.transform.scale(controlscheme, (1150, 125))
-wasd = pygame.image.load("images/wasd.png")
-wasd = pygame.transform.scale(wasd, (271, 74))
-pwasd = pygame.image.load("images/wasdpressed.png")
-pwasd = pygame.transform.scale(pwasd, (271, 74))
-arrowkeys = pygame.image.load("images/arrowkeys.png")
-arrowkeys = pygame.transform.scale(arrowkeys, (271, 74))
-parrowkeys = pygame.image.load("images/arrowkeyspressed.png")
-parrowkeys = pygame.transform.scale(parrowkeys, (271, 74))
-sback = pygame.image.load("images/sback.png")
-sback = pygame.transform.scale(sback, (120, 80))
-psback = pygame.image.load("images/sbackpressed.png")
-psback = pygame.transform.scale(psback, (120, 80))
+audio = pygame.transform.scale(pygame.image.load("images/audio.png"), (1150, 150))
+audioselect = pygame.transform.scale(pygame.image.load("images/audioselect.png"), (93, 80))
+paudioselect = pygame.transform.scale(pygame.image.load("images/audioselectpressed.png"), (93, 80))
+cursorsize = pygame.transform.scale(pygame.image.load("images/cursorsize.png"), (1150, 125))
+small = pygame.transform.scale(pygame.image.load("images/small.png"), (210, 74))
+psmall = pygame.transform.scale(pygame.image.load("images/smallpressed.png"), (210, 74))
+medium = pygame.transform.scale(pygame.image.load("images/medium.png"), (210, 74))
+pmedium = pygame.transform.scale(pygame.image.load("images/mediumpressed.png"), (210, 74))
+large = pygame.transform.scale(pygame.image.load("images/large.png"), (210, 74))
+plarge = pygame.transform.scale(pygame.image.load("images/largepressed.png"), (210, 74))
+controlscheme = pygame.transform.scale(pygame.image.load("images/controlscheme.png"), (1150, 125))
+wasd = pygame.transform.scale(pygame.image.load("images/wasd.png"), (271, 74))
+pwasd = pygame.transform.scale(pygame.image.load("images/wasdpressed.png"), (271, 74))
+arrowkeys = pygame.transform.scale(pygame.image.load("images/arrowkeys.png"), (271, 74))
+parrowkeys = pygame.transform.scale(pygame.image.load("images/arrowkeyspressed.png"), (271, 74))
+sback = pygame.transform.scale(pygame.image.load("images/sback.png"), (120, 80))
+psback = pygame.transform.scale(pygame.image.load("images/sbackpressed.png"), (120, 80))
 #pause menu buttons
-resume = pygame.image.load("images/resume.png")
-resume = pygame.transform.scale(resume, (350, 65))
-presume = pygame.image.load("images/resumepressed.png")
-presume = pygame.transform.scale(presume, (350, 65))
-savedata = pygame.image.load("images/savedata.png")
-savedata = pygame.transform.scale(savedata, (350, 65))
-psavedata = pygame.image.load("images/savedatapressed.png")
-psavedata = pygame.transform.scale(psavedata, (350, 65))
-settingspause = pygame.image.load("images/settingspause.png")
-settingspause = pygame.transform.scale(settingspause, (350, 65))
-psettingspause = pygame.image.load("images/settingspressedpause.png")
-psettingspause = pygame.transform.scale(psettingspause, (350, 65))
-quitpause = pygame.image.load("images/quitgamepause.png")
-quitpause = pygame.transform.scale(quitpause, (350, 65))
-pquitpause = pygame.image.load("images/quitgamepressedpause.png")
-pquitpause = pygame.transform.scale(pquitpause, (350, 65))
+resume = pygame.transform.scale(pygame.image.load("images/resume.png"), (350, 65))
+presume = pygame.transform.scale(pygame.image.load("images/resumepressed.png"), (350, 65))
+savedata = pygame.transform.scale(pygame.image.load("images/savedata.png"), (350, 65))
+psavedata = pygame.transform.scale(pygame.image.load("images/savedatapressed.png"), (350, 65))
+settingspause = pygame.transform.scale(pygame.image.load("images/settingspause.png"), (350, 65))
+psettingspause = pygame.transform.scale(pygame.image.load("images/settingspressedpause.png"), (350, 65))
+quitpause = pygame.transform.scale(pygame.image.load("images/quitgamepause.png"), (350, 65))
+pquitpause = pygame.transform.scale(pygame.image.load("images/quitgamepressedpause.png"), (350, 65))
 #inventory images
-iinventory = pygame.image.load("images/inventory.png")
-iinventory = pygame.transform.scale(iinventory, (1000, 540))
-iback = pygame.image.load("images/iback.png")
-iback = pygame.transform.scale(iback, (120, 80))
+iinventory = pygame.transform.scale(pygame.image.load("images/inventory.png"), (1000, 540))
+iback = pygame.transform.scale(pygame.image.load("images/iback.png"), (120, 80))
 #inventory sprites
+scissors = pygame.transform.scale(pygame.image.load("images/scissors.png"), (100, 100))
 #cursor images
-cursor = pygame.image.load("images/cursor.png")
-smallcursor = pygame.transform.scale(cursor, (48, 48))
-mediumcursor = pygame.transform.scale(cursor, (72, 72))
-largecursor = pygame.transform.scale(cursor, (96, 96))
+smallcursor = pygame.transform.scale(pygame.image.load("images/cursor.png"), (48, 48))
+mediumcursor = pygame.transform.scale(pygame.image.load("images/cursor.png"), (72, 72))
+largecursor = pygame.transform.scale(pygame.image.load("images/cursor.png"), (96, 96))
 #player sprites
-idleforward = pygame.image.load("images/placeholderplayer.png")
-idleforward = pygame.transform.scale(idleforward, (100, 400))
-idleside = pygame.image.load("images/placeholderidleside.png")
-idleside = pygame.transform.scale(idleside, (100, 400))
-walk1 = pygame.image.load("images/walk1placeholder.png")
-walk1 = pygame.transform.scale(walk1, (100, 400))
-
+idleforward = pygame.transform.scale(pygame.image.load("images/placeholderplayer.png"), (100, 400))
+idleside = pygame.transform.scale(pygame.image.load("images/placeholderidleside.png"), (100, 400))
+walk1 = pygame.transform.scale(pygame.image.load("images/walk1placeholder.png"), (100, 400))
 
 #creating cursor object
 c = Cursor(mediumcursor)
@@ -162,6 +119,7 @@ pasettings = Button(546, 450, settingspause, psettingspause)
 paquit = Button(546, 525, quitpause, pquitpause)
 #inventory menu buttons
 iback = Button(1120, 150, iback, iback)
+iscissors = Button(400, 400, scissors, scissors)
 
 def changeaudio(level):
     for i in range(level+1): #to change all buttons before and including the selected one to be pressed
@@ -239,6 +197,8 @@ def inventory():
 
         if iback.draw(screen): #back button
             running = False
+        if iscissors.draw(screen):
+            c.activeitem(scissors)
 
         c.draw()
         c.update()
@@ -291,7 +251,7 @@ def play(): #game environment
         global ydirection
         #screen.fill("white") #when i have finished drawing the background i will blit it here instead
         screen.fill("black")
-        screen.blit(placeholder, rect)
+        screen.blit(room1bg, rect)
 
         player = draw_sprite()
         c.draw()

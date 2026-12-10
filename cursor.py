@@ -9,6 +9,9 @@ class Cursor():
         self.x = 0
         self.y = 0
 
+    def activeitem(self, item):
+        self.image = item
+
     #drawing the cursor to the root
     def draw(self):
         self.root.blit(self.image, (self.x, self.y))
